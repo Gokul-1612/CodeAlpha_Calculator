@@ -1,0 +1,189 @@
+/* ============================================================
+   Calculator — style.css
+   Fonts: DM Mono (display), Syne (buttons)
+   ============================================================ */
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: #f0eff8;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Page wrapper ---------- */
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* ---------- Calculator shell ---------- */
+.calc {
+  width: 320px;
+  background: #ffffff;
+  border: 1px solid #e0dff0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(83, 74, 183, 0.12), 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* ---------- Display area ---------- */
+.display-area {
+  background: #1a1a2e;
+  padding: 28px 24px 20px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 6px;
+  position: relative;
+}
+
+/* Accent line at bottom of display */
+.display-area::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #534AB7 40%, #1D9E75 60%, transparent);
+  opacity: 0.6;
+}
+
+/* Expression preview (e.g. "12 + 8 =") */
+.expr {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: #7F77DD;
+  letter-spacing: 0.04em;
+  min-height: 20px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;   /* overflow hides the left side, keeping the right visible */
+  text-align: left;
+}
+
+/* Main number */
+.result {
+  font-family: 'DM Mono', monospace;
+  font-size: 42px;
+  font-weight: 300;
+  color: #f0efff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+  transition: font-size 0.15s ease;
+}
+
+/* Shrink font for long numbers */
+.result.shrink { font-size: 28px; }
+
+/* Flash animation on equals */
+.result.flash {
+  animation: flash 0.18s ease;
+}
+@keyframes flash {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
+/* ---------- Button grid ---------- */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #e0dff0; /* gap colour shows through as grid lines */
+}
+
+/* ---------- Base button ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  height: 72px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: #ffffff;
+  color: #1a1a2e;
+  transition: background 0.1s, color 0.1s, transform 0.08s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.btn:hover  { background: #f5f4fc; }
+.btn:active { transform: scale(0.94); background: #ebe9f8; }
+
+/* Operator buttons */
+.btn.op {
+  font-size: 22px;
+  font-weight: 700;
+  color: #7F77DD;
+}
+.btn.op:hover { background: #EEEDFE; }
+
+/* Highlighted operator (the one currently selected) */
+.btn.op.active-op {
+  background: #EEEDFE;
+  color: #534AB7;
+}
+
+/* AC / C button */
+.btn.clear {
+  color: #D85A30;
+  font-size: 16px;
+  font-weight: 700;
+}
+.btn.clear:hover { background: #FAECE7; }
+
+/* Sign & percent utility buttons */
+.btn.sign,
+.btn.pct {
+  color: #888780;
+  font-size: 15px;
+}
+
+/* Equals button */
+.btn.eq {
+  background: #1a1a2e;
+  color: #f0efff;
+  font-size: 24px;
+  font-weight: 700;
+  border-radius: 0 0 24px 0; /* matches calculator corner */
+}
+.btn.eq:hover  { background: #2d2b50; }
+.btn.eq:active { transform: scale(0.96); }
+
+/* Wide zero button spans 2 columns */
+.btn.zero {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* ---------- Keyboard hint ---------- */
+.kbd-hint {
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #b4b2a9;
+  padding: 10px 0 14px;
+  letter-spacing: 0.06em;
+  background: #ffffff;
+}

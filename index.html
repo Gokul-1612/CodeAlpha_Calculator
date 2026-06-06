@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page">
+    <div class="calc" id="calc" role="application" aria-label="Calculator">
+
+      <!-- Display -->
+      <div class="display-area" aria-live="polite">
+        <div class="expr" id="expr"></div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <!-- Button Grid -->
+      <div class="buttons" id="buttons">
+        <!-- Row 1 -->
+        <button class="btn clear" data-action="clear">AC</button>
+        <button class="btn sign"  data-action="sign">+/−</button>
+        <button class="btn pct"   data-action="percent">%</button>
+        <button class="btn op"    data-op="÷">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn" data-num="7">7</button>
+        <button class="btn" data-num="8">8</button>
+        <button class="btn" data-num="9">9</button>
+        <button class="btn op" data-op="×">×</button>
+
+        <!-- Row 3 -->
+        <button class="btn" data-num="4">4</button>
+        <button class="btn" data-num="5">5</button>
+        <button class="btn" data-num="6">6</button>
+        <button class="btn op" data-op="−">−</button>
+
+        <!-- Row 4 -->
+        <button class="btn" data-num="1">1</button>
+        <button class="btn" data-num="2">2</button>
+        <button class="btn" data-num="3">3</button>
+        <button class="btn op" data-op="+">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn zero" data-num="0">0</button>
+        <button class="btn"      data-action="dot">.</button>
+        <button class="btn eq"   data-action="equals">=</button>
+      </div>
+
+      <p class="kbd-hint">keyboard supported</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
